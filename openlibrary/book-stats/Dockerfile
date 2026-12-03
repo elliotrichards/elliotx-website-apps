@@ -5,7 +5,7 @@
 # built for one won't load in the other. dependabot.yml only allows digest/
 # patch bumps of the builder for that reason; bump both FROM lines together
 # by hand when distroless moves to a new interpreter.
-FROM python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 AS builder
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS builder
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir --target=/app/deps -r requirements.txt
