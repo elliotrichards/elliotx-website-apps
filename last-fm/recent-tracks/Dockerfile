@@ -14,7 +14,7 @@
 # check the runtime line. dependabot.yml ignores minor/major bumps of this
 # image for that reason (this regressed twice: #36, #41) — bump both FROM
 # lines together by hand when distroless moves to a new interpreter.
-FROM python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 AS builder
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS builder
 WORKDIR /app
 COPY requirements.txt ./
 # --target instead of a venv: the final stage has no python -m venv/activate
@@ -25,7 +25,7 @@ RUN pip install --no-cache-dir --target=/app/deps -r requirements.txt
 # runtime image, so nothing to patch there that isn't actually used at
 # runtime. :nonroot runs as a non-root UID. debian13 track, matching the
 # contact-form image, for the same actively-rebuilt-base reasoning.
-FROM gcr.io/distroless/python3-debian13:nonroot@sha256:72de1dda9d4c52c370e2ef2d93c28e3e1a8193c92058b7dfa42bace38a83d114
+FROM gcr.io/distroless/python3-debian13:nonroot@sha256:ea9e345788506e3b546f48ac256f461ab4c98bd08360878ae27fb1ec500304f0
 WORKDIR /app
 ENV PYTHONPATH=/app/deps
 # Without this, print() is block-buffered (stdout isn't a TTY), so the
