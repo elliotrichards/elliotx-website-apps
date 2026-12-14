@@ -8,6 +8,14 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: development
+      # Groups only cover version updates unless told otherwise. Without this,
+      # each security fix gets its own PR, and when two high/critical
+      # advisories land together each PR fails `npm audit` on the other's
+      # (#163, #164).
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
     # TypeScript 7 is outside typescript-eslint's peer range (<6.1.0 as of
     # 8.71.1), which breaks `npm ci` with ERESOLVE (#44). Lift this once
     # typescript-eslint supports TS 7.
