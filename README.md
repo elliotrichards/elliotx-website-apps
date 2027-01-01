@@ -268,3 +268,7 @@ curl -s -X POST -H "Authorization: Bearer $(gcloud auth print-identity-token)" "
 3. Add a `package-ecosystem: npm` and a `package-ecosystem: docker` entry for the new app's directory in `.github/dependabot.yml`. CodeQL and dependency review are already repo-wide — nothing to add there.
 4. In `elliotx-website-terraform`, add a new subfolder (own Terraform state, matching the "keep infra separate" convention) that calls `modules/cloud-run-service` and `modules/github-ci-service-account` — pointing at the _existing_ shared WIF pool by name rather than creating a new one.
 5. First `terraform apply` stands up the service on a placeholder image; the first push to the new app's folder replaces it with the real thing.
+
+## health/activity-stats
+
+Reads the `activity` tab of the activity-log sheet and publishes `activity.json` to a public-read bucket for the site's `/data/activity` page. Only date, activity, duration and distance are read. Env: `SHEET_ID`, `SHEET_TAB` (default `activity`), `STATS_BUCKET`. Share the sheet with the runtime service account as Viewer. Infra: `activity-stats/` in `elliotx-website-terraform`.
